@@ -4,54 +4,69 @@
 
 ## eslint 
 ```jsx
-.eslintrc.cjs
+// .eslintrc.cjs
 
 module.exports = {
-  env: {
-    browser: true,
-    es2021: true,
-    node: true,
-  },
-  root: true,
+  root: true, // 이 설정 파일을 프로젝트의 루트로 인식
+  env: { browser: true, es2020: true }, // 브라우저 환경과 ES2020 문법 지원
   extends: [
-    'airbnb',
-    'airbnb/hooks',
-    'plugin:prettier/recommended',
-    'plugin:react/jsx-runtime',
+    'eslint:recommended', // ESLint 기본 규칙
+    'plugin:@typescript-eslint/recommended', // TypeScript 규칙
+    'plugin:react/recommended', // React 규칙
+    'plugin:react-hooks/recommended', // React Hooks 규칙
+    'prettier', // Prettier 규칙
+    'plugin:prettier/recommended', // Prettier와 ESLint 통합 규칙
   ],
-  parserOptions: {
-    ecmaFeatures: {
-      jsx: true,
-    },
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-  },
-  plugins: ['react', 'react-hooks', 'jsx-a11y'],
+  ignorePatterns: ['dist', '.eslintrc.cjs'], // 무시할 파일/폴더 패턴
+  parser: '@typescript-eslint/parser', // TypeScript 파서 사용
+  plugins: [
+    'react',
+    'react-hooks',
+    'react-refresh',
+    '@typescript-eslint',
+    'prettier',
+  ], // 사용할 플러그인 목록
   rules: {
-    'no-unused-vars': 'warn',
+    'prettier/prettier': 'error', // Prettier 오류를 에러로 처리
+    'react-hooks/rules-of-hooks': 'error', // React Hooks 규칙을 에러로 처리
+    'react-hooks/exhaustive-deps': 'warn', // 의존성 배열의 누락/불필요한 의존성을 경고
+    'react-refresh/only-export-components': [
+      'warn',
+      { allowConstantExport: true }, // 컴포넌트 내보내기에 대한 경고, 상수 내보내기 허용
+    ],
+    camelcase: 'error', // camelCase 강제
+    'prefer-arrow-callback': 'error', // 화살표 함수 강제
+    'no-var': 'error', // var 키워드 사용 금지
+
+    /* React 17 이상에서는 새로운 JSX Transform으로 인해
+    JSX를 사용할 때 'React'를 더 이상 가져올(import) 필요가 없다.
+    아래는 ESLint가 'React'의 범위 내 가져오기를 필요로 하지 않도록 한다. */
+    'react/jsx-uses-react': 'off', // JSX에서 React를 사용하는 것을 강제하지 않음
+    'react/react-in-jsx-scope': 'off', // JSX 범위에서 React를 가져오는 것을 강제하지 않음
+  },
+  settings: {
+    react: {
+      version: 'detect', // 설치된 React 버전 자동 감지
+    },
   },
 };
 ```
 
 ## prettier
 ```jsx
-.prettierrc.cjs
+// .prettierrc.cjs
 
-/**
- * Prettier 옵션
- * - https://prettier.io/docs/en/options.html
- */
 module.exports = {
   printWidth: 80, // 한 줄 최대 문자 수
   tabWidth: 2, // 들여쓰기 시, 탭 너비
-  useTabs: false, // 스페이스 대신 탭 사용
+  useTabs: false, // 스페이스 대신 탭 사용 X
   semi: true, // 문장 끝 세미콜론 사용
   singleQuote: true, // 작은 따옴표 사용
-  trailingComma: "all", // 꼬리 콤마 사용
-  bracketSpacing: true, // 중괄호 내에 공백 사용
-  arrowParens: "avoid", // 화살표 함수 단일 인자 시, 괄호 생략
-  proseWrap: "never", // 마크다운 포매팅 제외
-  endOfLine: "auto", // 개행문자 유지 (혼합일 경우, 첫 줄 개행문자로 통일)
+  trailingComma: 'all', // 모든 곳에 꼬리 콤마 사용 (코드 변경 시 diff 최소화)
+  bracketSpacing: true, // 중괄호 내에 공백 사용 (가독성 향상)
+  arrowParens: 'avoid', // 단일 인자 화살표 함수 시 괄호 생략 (간결함)
+  proseWrap: 'never', // 마크다운 포매팅 제외 (특별한 요구사항이 없으면 유지)
+  endOfLine: 'auto', // 개행문자 유지 (다양한 OS에서의 혼란 방지)
 };
 ```
 ```
