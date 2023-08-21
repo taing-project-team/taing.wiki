@@ -121,7 +121,7 @@ state : Recoil 상태와 관련된 atom과 selector를 정의하는 디렉터리
 utils : 유틸리티 함수들을 포함하는 디렉터리 (axios, firebase 등이나 API를 관리하는 폴더)
 ```
 ### 예시 이미지
-![image](https://user-images.githubusercontent.com/119389600/224609579-5d5fb2a5-8ead-4ef9-bc2b-93061c73e663.png)
+![image](https://github.com/taing-project-team/taing/assets/108785772/a294cae2-25dc-46b6-86fd-79156363192f)
 
 </details>
 <details>
