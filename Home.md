@@ -1,6 +1,7 @@
 # 📺 team TAING 
 
-OTT 서비스 "taing" 의 웹 개발 프로젝트
+OTT 서비스 "taing" 의 웹 개발 프로젝트 (2023년 08월 21일 - 2023년 09월 20일)
+
 |이름| ||
 |:---:|:---:|:---:|
 |이에스더|<a href="https://github.com/Stilllee"><img src="https://github.com/Stilllee.png" width="100"></a>| 어제보다 나은 오늘, <br> ☀️ 오늘보다 나은 내일을 고민하는 이에스더 입니다.|
