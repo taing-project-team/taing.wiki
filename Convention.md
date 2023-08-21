@@ -51,6 +51,7 @@ module.exports = {
   },
 };
 ```
+<br />
 
 ## prettier
 ```jsx
@@ -70,38 +71,29 @@ module.exports = {
 };
 ```
 ```
-.prettierignore
+// .prettierignore
 
 node_modules/
 ```
+<br />
 
-## eslint 
+## package.json 
 ```jsx
-1. npx install-peerdeps --dev eslint-config-airbnb
-아래와 같이 eslint 관련 6개가 package.json > "devDependencies" 에 추가된다.
-"devDependencies": {
-    "eslint": "^8.2.0",
-    "eslint-config-airbnb": "^19.0.4",
-    "eslint-plugin-import": "^2.25.3",
-    "eslint-plugin-jsx-a11y": "^6.5.1",
-    "eslint-plugin-react": "^7.28.0",
-    "eslint-plugin-react-hooks": "^4.3.0"
+"scripts": {
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0", // 코드 리린트 스크립트
+    "format": "prettier --write 'src/**/*.{ts,tsx,scss}'", // 코드 포맷팅 스크립트
+  },
+ "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^6.4.0", // TypeScript용 ESLint 플러그인 의존성
+    "@typescript-eslint/parser": "^6.4.0",         // TypeScript용 ESLint 파서 의존성
+    "eslint": "^8.47.0",          // ESLint 린트 도구 의존성
+    "eslint-config-prettier": "^9.0.0",           // ESLint와 Prettier 연동을 위한 설정 의존성
+    "eslint-plugin-prettier": "^5.0.0",           // ESLint와 Prettier 연동을 위한 플러그인 의존성
+    "eslint-plugin-react": "^7.33.2",             // ESLint에서 React 관련 규칙을 검사하기 위한 플러그인 의존성
+    "eslint-plugin-react-hooks": "^4.6.0",        // ESLint에서 React Hooks 관련 규칙을 검사하기 위한 플러그인 의존성
+    "eslint-plugin-react-refresh": "^0.4.3",      // ESLint에서 React Refresh 관련 규칙을 검사하기 위한 플러그인 의존성
   }
-
-2. npm install -D eslint-config-prettier eslint-plugin-prettier
-아래와 같이 eslint 관련 package.json > "devDependencies"에 2개가 추가된다.
-"eslint-config-prettier": "^8.7.0", //eslint와 prettier간 충돌 규칙 비활성화
-"eslint-plugin-prettier": "^4.2.1", // prettier 규칙을 생성하는 eslint 플러그인
 ```
-
-```jsx
-컨벤션 설정에 참고한 Airbnb JavaScript 스타일 가이드
-https://github.com/airbnb/javascript
-https://github.com/ParkSB/javascript-style-guide
-```
-<img width="471" alt="image" src="https://user-images.githubusercontent.com/119389600/224607117-5e9cc974-1901-461c-b6c7-3234b865e60f.png">
-
-
 </details>
 
 <details>
