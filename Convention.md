@@ -98,12 +98,27 @@ https://github.com/ParkSB/javascript-style-guide
 
 ## 폴더 구조
 ```jsx
-@store : recoil을 사용하여 전역 상태 관리하는 폴더
-assets : 폰트, 이미지, 동영상, json 등 프로젝트의 정적자산들을 관리하는 폴더
+
+assets : 
+- Vite 빌드 시에 프로젝트에 포함되는 파일들을 관리하는 곳
+- 여기에 있는 파일들은 Vite가 빌드 과정에서 모듈로 처리되며 이는 파일을 최적화하고 번들링하는 작업을 의미한다.
+- 이미지, 폰트, 스타일 파일 등의 파일들이 여기에 저장된다.
+- Vite는 이 디렉터리에 있는 파일들을 빌드하여 프로덕션 빌드 시에 번들에 포함시킨다.
+public : 
+- public 디렉터리는 정적 파일을 제공하는 역할을 한다.
+- 여기에 있는 파일들은 빌드 과정에서 변환되거나 수정되지 않고 그대로 복사되며, 웹 브라우저에서 이 디렉터리의 파일들에 직접 접근할 수 있다.
+- 프로덕션 빌드 시에는 이 디렉터리의 파일들이 루트 경로에 링크되어 웹 애플리케이션에서 사용된다.
+
+**assets 디렉터리는 빌드 시에 Vite가 처리하는 파일을 저장하고, 
+public 디렉터리는 그냥 그대로 사용할 정적 파일을 저장하는 역할을 한다.**
+
 components : 컴포넌트를 관리하는 폴더
-hooks : 커스텀 훅들을 관리하는 폴더
+components/common : 재사용 가능한 React 컴포넌트
+
+hooks : 커스텀 훅 함수들을 관리하는 폴더
 pages : 페이지를 관리하는 폴더
-utils : API를 관리하는 폴더(axios, firebase 등)
+state : Recoil 상태와 관련된 atom과 selector를 정의하는 디렉터리
+utils : 유틸리티 함수들을 포함하는 디렉터리 (axios, firebase 등이나 API를 관리하는 폴더)
 ```
 ### 예시 이미지
 ![image](https://user-images.githubusercontent.com/119389600/224609579-5d5fb2a5-8ead-4ef9-bc2b-93061c73e663.png)
