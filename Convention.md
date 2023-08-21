@@ -1,0 +1,278 @@
+<details>
+<summary><h1>eslint & prettier 컨벤션</h1></summary>
+
+
+## eslint 
+```jsx
+.eslintrc.cjs
+
+module.exports = {
+  env: {
+    browser: true,
+    es2021: true,
+    node: true,
+  },
+  root: true,
+  extends: [
+    'airbnb',
+    'airbnb/hooks',
+    'plugin:prettier/recommended',
+    'plugin:react/jsx-runtime',
+  ],
+  parserOptions: {
+    ecmaFeatures: {
+      jsx: true,
+    },
+    ecmaVersion: 'latest',
+    sourceType: 'module',
+  },
+  plugins: ['react', 'react-hooks', 'jsx-a11y'],
+  rules: {
+    'no-unused-vars': 'warn',
+  },
+};
+```
+
+## prettier
+```jsx
+.prettierrc.cjs
+
+/**
+ * Prettier 옵션
+ * - https://prettier.io/docs/en/options.html
+ */
+module.exports = {
+  printWidth: 80, // 한 줄 최대 문자 수
+  tabWidth: 2, // 들여쓰기 시, 탭 너비
+  useTabs: false, // 스페이스 대신 탭 사용
+  semi: true, // 문장 끝 세미콜론 사용
+  singleQuote: true, // 작은 따옴표 사용
+  trailingComma: "all", // 꼬리 콤마 사용
+  bracketSpacing: true, // 중괄호 내에 공백 사용
+  arrowParens: "avoid", // 화살표 함수 단일 인자 시, 괄호 생략
+  proseWrap: "never", // 마크다운 포매팅 제외
+  endOfLine: "auto", // 개행문자 유지 (혼합일 경우, 첫 줄 개행문자로 통일)
+};
+```
+```
+.prettierignore
+
+node_modules/
+```
+
+## eslint 
+```jsx
+1. npx install-peerdeps --dev eslint-config-airbnb
+아래와 같이 eslint 관련 6개가 package.json > "devDependencies" 에 추가된다.
+"devDependencies": {
+    "eslint": "^8.2.0",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-plugin-import": "^2.25.3",
+    "eslint-plugin-jsx-a11y": "^6.5.1",
+    "eslint-plugin-react": "^7.28.0",
+    "eslint-plugin-react-hooks": "^4.3.0"
+  }
+
+2. npm install -D eslint-config-prettier eslint-plugin-prettier
+아래와 같이 eslint 관련 package.json > "devDependencies"에 2개가 추가된다.
+"eslint-config-prettier": "^8.7.0", //eslint와 prettier간 충돌 규칙 비활성화
+"eslint-plugin-prettier": "^4.2.1", // prettier 규칙을 생성하는 eslint 플러그인
+```
+
+```jsx
+컨벤션 설정에 참고한 Airbnb JavaScript 스타일 가이드
+https://github.com/airbnb/javascript
+https://github.com/ParkSB/javascript-style-guide
+```
+<img width="471" alt="image" src="https://user-images.githubusercontent.com/119389600/224607117-5e9cc974-1901-461c-b6c7-3234b865e60f.png">
+
+
+</details>
+
+<details>
+<summary><h1>Folder 컨벤션</h1></summary>
+
+## 폴더 컨벤션 정의
+### 1. Atomic Design방법론을 기반으로 components 폴더와 pages의 폴더 구조를 1:1 매핑한다.
+### 2. 공통으로 사용 되는 component의 경우는 components/common 폴더에서 관리한다.
+
+## 폴더 구조
+```jsx
+@store : recoil을 사용하여 전역 상태 관리하는 폴더
+assets : 폰트, 이미지, 동영상, json 등 프로젝트의 정적자산들을 관리하는 폴더
+components : 컴포넌트를 관리하는 폴더
+hooks : 커스텀 훅들을 관리하는 폴더
+pages : 페이지를 관리하는 폴더
+utils : API를 관리하는 폴더(axios, firebase 등)
+```
+### 예시 이미지
+![image](https://user-images.githubusercontent.com/119389600/224609579-5d5fb2a5-8ead-4ef9-bc2b-93061c73e663.png)
+
+</details>
+<details>
+<summary><h1>Coding 컨벤션</h1></summary>
+
+
+## Naming convention
+
+### 1. Components : PascalCase
+```jsx
+Header.js Footer.jsx MainBanner.js BlogList.jsx
+```
+### 2. Non-components : camelCase
+```jsx
+myUtilityFile.js cookieHelper.js fetchApi.js
+```
+### 3. 속성명 : camelCase
+```jsx
+className
+<div className=""></div>
+
+onClick, onSubmit
+<div onClick="{}" onSubmit="{}"></div>
+```
+### 4. 변수명 : camelCase와 영어 대소문자, 숫자
+```jsx
+className
+<div className=""></div>
+
+onClick, onSubmit
+<div onClick="{}" onSubmit="{}"></div>
+```
+### 5. 함수명
+```jsx
+<button onClick={onClickHandler}>리셋 버튼</button>
+
+// 이벤트명 + 동사 + Handler
+// 만약 사용되는 이벤트 함수가 여러개 있을 경우, 
+// 어떤 기능을 가지고 있는지 유추할 수 있는 단어를 함께 작성해준다.
+<button onClick={onClickResetHandler}>리셋 버튼</button>
+<button onClick={onClickSubmitHandler}>제출 버튼</button>
+
+```
+```jsx
+// 컴포넌트 이름은 PascalCase를 붙인다.
+
+function Form() {
+	...코딩
+    return (
+        <form>	
+            <input type="text" value="초기값" />
+            <input type="submit" value="제출" />
+        </form>
+    )
+}
+
+```
+```jsx
+// 컴포넌트 이름은 PascalCase를 붙인다.
+
+function Form() {
+	...코딩
+    return (
+        <form>	
+            <input type="text" value="초기값" />
+            <input type="submit" value="제출" />
+        </form>
+    )
+}
+```
+
+### 6. 상수 : UPPER_CASE
+```jsx
+// 상수는 대문자로만 작성한다.
+const URL = 'https://naver.com'
+
+const MAXIMUM_COUNT = 99
+
+```
+### 7. 브랜치명 : feature/name/kebab-case
+```jsx
+// bad
+Feature/doyun/Login
+
+// good
+feature/doyun/login-상세기능명
+feature/doyun/logout-상세기능명
+
+```
+## Naming convention
+```jsx
+1. spread 연산자를 사용한다.
+2. 구조 분해 할당을 사용한다.
+3. let과 const만 사용한다. (var 사용금지)
+4. 화살표 함수를 사용한다.
+5. 직접 null을 체크하기 보다 optional chaining 연산자 (?.)를 사용한다.
+```
+
+</details>
+
+<details>
+<summary><h1>Commit 컨벤션</h1></summary>
+
+## 커밋 구조
+```jsx
+(필수)이모지 : "제목" 이슈번호 //제목(Subject)
+
+(옵션)본문내용 //본문(Body)
+
+(옵션)이슈 트래커 //꼬리말(Footer)
+```
+
+## 주의할 점
+### 1. 이슈 트래커
+	- 여러 개의 이슈 번호를 적을 때는 쉼표로 구분
+	- Resolves -> 이슈를 해결했을 때 사용(이슈가 자동으로 closed)
+	- Ref -> 참고할 이슈가 있을 때 사용
+	- Related to -> 해당 커밋에 관련된 이슈번호(아직 해결되지 않은 경우)
+### 2. 제목, 본문, 꼬리말은 엔터로 구분한다.
+### 3. 제목, 본문, 꼬리말이 끝났을 때 . 을 찍지않는다.
+### 4. : 앞뒤는 한칸 띄어쓰기가 있다.
+### 5. 본문을 작성할 때는 어떻게 했는지가 아니라, 무엇을 왜 했는지에 초점을 맞추어 작성
+
+## 예시
+
+![image](https://user-images.githubusercontent.com/119389600/224608891-0b324d84-c351-4041-951a-898dec1b06c4.png)
+```
+📝 : "상세페이지로 이동" #38
+
+상세페이지 기능 구현 완료
+
+Resolves : #38 // resolves 를 사용하면 issue 가 자동으로 닫힘
+```
+
+## 깃모지 사용
+![image](https://user-images.githubusercontent.com/119389600/225249093-04484e5b-f339-44b9-ba13-7f02ef8a3def.png)
+
+### 필요한 extention 
+https://marketplace.visualstudio.com/items?itemName=seatonjiang.gitmoji-vscode
+
+</details>
+
+<details>
+<summary><h1>코드리뷰 컨벤션</h1></summary>
+
+## 
+```jsx
+1. 14:00 : ~까지 PR 올리기
+2. 14:00 ~ 18:00 : 자유롭게 코드 리뷰
+	2-1. 다른 사람의 PR에 무조건 1개 이상의 리뷰 작성하기
+	2-2. [Finish your review]을 통해 코멘트 작성 및 
+				Approve 또는 Request changes 선택 후 리뷰 마무리
+	2-3. 본인 제외 4개의 Approve을 받으면 merge 가능
+3. 18:00 ~ 23:59 : Approve가 가능한 PR을 각자 merge 하기
+	3-1. merge 방식은 3가지 중에 Rebase and merge 사용
+
+upstream : 공동 레파지토리
+origin : 개인 레파지토리
+
+git push --set-upstream origin [브랜치명]
+```
+
+
+## 참고영상
+[코드 리뷰 참고 영상](https://www.youtube.com/watch?v=9FZaYz0s8s4&t=336s)
+
+
+</details>
+
