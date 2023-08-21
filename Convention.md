@@ -272,7 +272,6 @@ Resolves : #38 // resolves 를 사용하면 issue 가 자동으로 닫힘
 ```
 
 ## 깃모지 사용
-![image](https://user-images.githubusercontent.com/119389600/225249093-04484e5b-f339-44b9-ba13-7f02ef8a3def.png)
 <html>
 <body>
 <!--StartFragment-->
