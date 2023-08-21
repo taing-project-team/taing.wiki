@@ -262,8 +262,9 @@ Resolves : #38 // resolves 를 사용하면 issue 가 자동으로 닫힘
 <body>
 <!--StartFragment-->
 
+아이콘 | 설명 | 원문
+-- | -- | --
 :art: | 코드의 구조/형태 개선 | Improve structure / format of the code.
--- | -- | -- | --
 :zap: | 성능 개선 | Improve performance.
 :fire: | 코드/파일 삭제 | Remove code or files.
 :bug: | 버그 수정 | Fix a bug.
