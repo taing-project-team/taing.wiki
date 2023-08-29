@@ -138,66 +138,67 @@ utils : 유틸리티 함수들을 포함하는 디렉터리 (axios, firebase 등
 ## Naming convention
 
 ### 1. Components : PascalCase
-```jsx
-Header.js Footer.jsx MainBanner.js BlogList.jsx
+```tsx
+Footer.tsx BlogList.tsx
 ```
 ### 2. Non-components : camelCase
-```jsx
-myUtilityFile.js cookieHelper.js fetchApi.js
+```tsx
+myUtilityFile.ts cookieHelper.ts fetchApi.ts
 ```
 ### 3. 속성명 : camelCase
-```jsx
+```tsx
 className
 <div className=""></div>
 
 onClick, onSubmit
-<div onClick="{}" onSubmit="{}"></div>
+<div onClick={} onSubmit={}></div>
 ```
 ### 4. 변수명 : camelCase와 영어 대소문자, 숫자
-```jsx
+```tsx
 className
 <div className=""></div>
 
 onClick, onSubmit
-<div onClick="{}" onSubmit="{}"></div>
+<div onClick={} onSubmit={}></div>
 ```
 ### 5. 함수명
-```jsx
+```tsx
 <button onClick={onClickHandler}>리셋 버튼</button>
 
 // 이벤트명 + 동사 + Handler
 // 만약 사용되는 이벤트 함수가 여러개 있을 경우, 
 // 어떤 기능을 가지고 있는지 유추할 수 있는 단어를 함께 작성해준다.
+
 <button onClick={onClickResetHandler}>리셋 버튼</button>
 <button onClick={onClickSubmitHandler}>제출 버튼</button>
 
 ```
-```jsx
+```tsx
 // 컴포넌트 이름은 PascalCase를 붙인다.
+// 화살표 함수 방식 적용
 
-function Form() {
-	...코딩
-    return (
-        <form>	
-            <input type="text" value="초기값" />
-            <input type="submit" value="제출" />
-        </form>
-    )
-}
+const Home = () => {
+  return (
+    <div>
+      <h1 className={styles.title}>홈</h1>
+    </div>
+  );
+};
 
+export default Home;
 ```
-```jsx
+```Tsx
 // 컴포넌트 이름은 PascalCase를 붙인다.
 
-function Form() {
-	...코딩
-    return (
-        <form>	
-            <input type="text" value="초기값" />
-            <input type="submit" value="제출" />
-        </form>
-    )
-}
+const Home = () => {
+  return (
+    <div>
+      <h1 className={styles.title}>홈</h1>
+    </div>
+  );
+};
+
+export default Home;
 ```
 
 ### 6. 상수 : UPPER_CASE
@@ -208,14 +209,12 @@ const URL = 'https://naver.com'
 const MAXIMUM_COUNT = 99
 
 ```
-### 7. 브랜치명 : feature/name/kebab-case
+### 7. 브랜치명 : feature/kebab-case
 ```jsx
-// bad
-Feature/doyun/Login
 
 // good
-feature/doyun/login-상세기능명
-feature/doyun/logout-상세기능명
+feature/login-상세기능명
+feature/logout-상세기능명
 
 ```
 ## Naming convention
@@ -225,6 +224,7 @@ feature/doyun/logout-상세기능명
 3. let과 const만 사용한다. (var 사용금지)
 4. 화살표 함수를 사용한다.
 5. 직접 null을 체크하기 보다 optional chaining 연산자 (?.)를 사용한다.
+6. 타입 지정시 interface를 사용한 경우 IButton , type을 사용한 경우 ButtonType 형식으로 사용한다.
 ```
 
 </details>
