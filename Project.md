@@ -35,12 +35,12 @@
 
 ### 주요기능
 
-1. 등장 애니메이션
-페이지 랜딩 시, GSAP 라이브러리를 이용하여 Y축으로 등장 하는 애니메이션을 적용. 
-2. Carousel
-Swiper 라이브러리를 사용한 Carousel. 사용자는 스크롤 또는 키보드를 사용하여 콘텐츠 이동 가능
+#### 1. 등장 애니메이션
+- 페이지 랜딩 시, GSAP 라이브러리를 이용하여 Y축으로 등장 하는 애니메이션을 적용. 
+#### 2. Carousel
+- Swiper 라이브러리를 사용한 Carousel. 사용자는 스크롤 또는 키보드를 사용하여 콘텐츠 이동 가능
 
-3. 무한 롤링 슬라이드
+#### 3. 무한 롤링 슬라이드
 
 <br>
 
@@ -71,15 +71,12 @@ Swiper 라이브러리를 사용한 Carousel. 사용자는 스크롤 또는 키�
 
 <br>
 
-## [로그인 ("/signin")](https://taingtaing.netlify.app/signin)
+## [로그인 ("/login")](https://taingtaing.netlify.app/login)
 ![로그인](https://github.com/taing-project-team/taing/assets/119389600/2fc3daa7-53e7-4d10-9059-9e7feab8a82d)
 ### 주요기능
-1. Firebase Authentication 연동
-사용자의 이메일 계정과 비밀번호 일치 여부를 확인
-useSignIn 커스텀 훅을 이용하여 Firebase와 연동
-
-로그인 성공시 메인 페이지로 리다이렉트 시킴
-일치하는 계정이 없을 시 에러 메시지 출력
+#### 1. 로그인
+- 사용자의 이메일 계정과 비밀번호 일치 여부를 확인 useSignIn 커스텀 훅을 이용하여 Firebase와 연동
+- 로그인 성공시 메인 페이지로 리다이렉트 시킴. 일치하는 계정이 없을 시 에러 메시지 출력
 
 <br>
 
@@ -89,8 +86,8 @@ useSignIn 커스텀 훅을 이용하여 Firebase와 연동
 ### 주요기능
 사용자가 자유롭게 원하는 프로필로 전환하여 서비스를 이용할 수 있습니다.
  
-1. 프로필 전환
-회원가입시 각 유저에게 4개의 기본 프로필 제공, useUpdateData 훅을 사용하여 isActive 상태를 변경하여 프로필 전환 가능
+#### 1. 프로필 전환
+- 회원가입시 각 유저에게 4개의 기본 프로필 제공, useUpdateData 훅을 사용하여 isActive 상태를 변경하여 프로필 전환 가능
 
 <br>
 
@@ -115,8 +112,8 @@ useSignIn 커스텀 훅을 이용하여 Firebase와 연동
 콘텐츠의 세부정보를 소개하는 페이지 입니다.
 
 ### 주요기능
-1. 세부 데이터 렌더링
-`react-router` 의 `useParams를 사용하여 현재 URL에서 동적으로 변경되는 매개변수를 가져온 후 Firestore 데이터베이스에서 해당 데이터를 받아옵니다.
+#### 1.  세부 데이터 렌더링
+- `react-router` 의 `useParams를 사용하여 현재 URL에서 동적으로 변경되는 매개변수를 가져온 후 Firestore 데이터베이스에서 해당 데이터를 받아옵니다.
  <br /> 받아온 데이터 정보의 아이디, 제목, 포스터 이미지를 받아와서 화면에 렌더링 시킵니다.
 
 <br>
