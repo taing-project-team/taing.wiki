@@ -25,6 +25,8 @@
 #### 4. 로그인 상태 체크
 - 사용자의 로그인 상태를 확인하고 로그인 되어있지 않은 경우 '온보딩'페이지로 자동 리다이렉트
 
+<br>
+
 ## [온보딩 ("/onboarding")](https://taingtaing.netlify.app/onboarding)
 
 ![온보딩](https://github.com/taing-project-team/taing/assets/119389600/b325b744-6cb0-47bf-90f3-b44a2a56df6c)
@@ -40,6 +42,7 @@ Swiper 라이브러리를 사용한 Carousel. 사용자는 스크롤 또는 키�
 
 3. 무한 롤링 슬라이드
 
+<br>
 
 ## [회원가입 ("/signup")](https://taingtaing.netlify.app/signup)
 
@@ -66,6 +69,8 @@ Swiper 라이브러리를 사용한 Carousel. 사용자는 스크롤 또는 키�
 #### 5. 회원가입 완료 후
 - 회원가입이 성공적으로 완료되면, 사용자는 자동으로 로그인 페이지로 넘어감
 
+<br>
+
 ## [로그인 ("/signin")](https://taingtaing.netlify.app/signin)
 ![로그인](https://github.com/taing-project-team/taing/assets/119389600/2fc3daa7-53e7-4d10-9059-9e7feab8a82d)
 ### 주요기능
@@ -85,6 +90,8 @@ useSignIn 커스텀 훅을 이용하여 Firebase와 연동
 1. 프로필 전환
 회원가입시 각 유저에게 4개의 기본 프로필 제공, useUpdateData 훅을 사용하여 isActive 상태를 변경하여 프로필 전환 가능
 
+<br>
+
 ## 검색
 ![검색](https://github.com/taing-project-team/taing/assets/119389600/751b8f7a-3b66-4c79-9ef5-ab27c505b74b)
 검색 창은 사용자가 프로그램 제목을 입력하면, 일치하는 결과를 동적으로 보여줍니다.
@@ -99,6 +106,8 @@ useSignIn 커스텀 훅을 이용하여 Firebase와 연동
 #### 3. 검색 결과 및 네비게이션
 - 검색된 프로그램을 클릭하면 해당 이미지의 상세 페이지로 네비게이션
 
+<br>
+
 ## 디테일
 ![디테일](https://github.com/taing-project-team/taing/assets/119389600/728380ab-3580-4137-bcd4-f7f77ca83572)
 콘텐츠의 세부정보를 소개하는 페이지 입니다.
@@ -107,6 +116,8 @@ useSignIn 커스텀 훅을 이용하여 Firebase와 연동
 1. 세부 데이터 렌더링
 `react-router` 의 `useParams를 사용하여 현재 URL에서 동적으로 변경되는 매개변수를 가져온 후 Firestore 데이터베이스에서 해당 데이터를 받아옵니다.
  <br /> 받아온 데이터 정보의 아이디, 제목, 포스터 이미지를 받아와서 화면에 렌더링 시킵니다.
+
+<br>
 
 # 리팩토링 
 ## 이미지 최적화
@@ -147,6 +158,8 @@ useSignIn 커스텀 훅을 이용하여 Firebase와 연동
     }),
   ],
 ```
+
+<br>
 
 ## 메타 데이터 컴포넌트 
 ``react-helmet-async``을 사용하여 각 페이지마다 동적으로 메타 데이터를 추가 하였습니다. <br />
