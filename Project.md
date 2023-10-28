@@ -81,6 +81,8 @@ useSignIn 커스텀 훅을 이용하여 Firebase와 연동
 로그인 성공시 메인 페이지로 리다이렉트 시킴
 일치하는 계정이 없을 시 에러 메시지 출력
 
+<br>
+
 ## [프로필 ("/profile")](https://taingtaing.netlify.app/profile)
 ![프로필](https://github.com/taing-project-team/taing/assets/119389600/766ef027-8443-4175-8f7a-d0471b511bcd)
 
