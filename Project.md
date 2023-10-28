@@ -161,8 +161,8 @@
 <br>
 
 ## 메타 데이터 컴포넌트 
-``react-helmet-async``을 사용하여 각 페이지마다 동적으로 메타 데이터를 추가 하였습니다. <br />
-LCP 개선을 위해 <link>속성에 preload,<img> 에 loading=”eager” 추가하여 LCP 이미지 로드 속도를 최적화 하였습니다.
+``react-helmet-async`` 라이브러리를 사용하여 각 페이지마다 동적으로 메타 데이터를 추가 하였습니다. <br />
+LCP 개선을 위해 ``<link>``에 preload 속성을, ``<img>``에 loading=”eager” 속성을 추가하여 로드 속도를 최적화 하였습니다.
 
 ```jsx
 import { Helmet } from 'react-helmet-async';
